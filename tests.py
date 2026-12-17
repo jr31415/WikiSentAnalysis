@@ -276,25 +276,67 @@ def ci():
         return sentences
 
     _CI = 95
-    _SAMPLES = 40
     _BOOTSTRAPS = 10000
-    _RANGES = {"apple": ([],[]), 
-               "charli xcx": ([], []), 
-               "dave grohl": ([], []), 
-               "russia": (["wikipedia articles/russia/Russia_2022 02 23 09:36.txt"
-                           "wikipedia articles/russia/Russia_2022 02 22 21:19.txt",
-                           "wikipedia articles/russia/Russia_2022 02 22 17:14.txt",
-                           "wikipedia articles/russia/Russia_2022 02 21 22:44.txt",
-                           "wikipedia articles/russia/Russia_2022 02 21 11:36.txt"], [
-                               "wikipedia articles/russia/Russia_2022 03 23 04:18.txt",
-                               "wikipedia articles/russia/Russia_2022 03 23 04:22.txt",
-                               "wikipedia articles/russia/Russia_2022 03 23 05:49.txt",
-                               "wikipedia articles/russia/Russia_2022 03 23 21:45.txt",
-                               "wikipedia articles/russia/Russia_2022 03 23 21:47.txt"
-                           ]), "ukraine": ([], []), "zionism": ([], [])}       
+    # Ranges are in the format article: [((starta, stopa), (startb, stopb)), ((startaa, stopaa), (startab, stopab))]},
+    # where starta and stopa are a window lasting a month right before the event, startb and stopb are a window of a month a month after the event
+    _RANGES = {"apple": [(
+                    (
+                        "wikipedia articles/apple/Apple_2024 08 07 07:16.txt", 
+                        "wikipedia articles/apple/Apple_2024 09 07 19:48.txt"), 
+                    (
+                        "wikipedia articles/apple/Apple_2024 10 08 15:25.txt",
+                        "wikipedia articles/apple/Apple_2024 11 08 16:30.txt"
+                    ))], 
+               "charli xcx": [(
+                   (
+                       "wikipedia articles/charli xcx/Charli XCX_2024 05 06 12:50.txt",
+                       "wikipedia articles/charli xcx/Charli XCX_2024 06 06 15:41.txt"),
+                   (
+                       "wikipedia articles/charli xcx/Charli XCX_2024 07 06 14:50.txt",
+                       "wikipedia articles/charli xcx/Charli XCX_2024 08 06 15:18.txt" 
+                   ))], 
+               "dave grohl": [(
+                   (
+                       "wikipedia articles/dave grohl/Dave Grohl_2024 08 04 03:02.txt",
+                       "wikipedia articles/dave grohl/Dave Grohl_2024 09 04 01:52.txt"), 
+                    (
+                        "wikipedia articles/dave grohl/Dave Grohl_2024 10 04 06:29.txt",
+                        "wikipedia articles/dave grohl/Dave Grohl_2024 11 04 10:18.txt"
+                    ))], 
+               "russia": [(
+                   (
+                       "wikipedia articles/russia/Russia_2022 01 22 00:57.txt",
+                       "wikipedia articles/russia/Russia_2022 02 21 11:36.txt"), 
+                   (
+                       "wikipedia articles/russia/Russia_2022 03 22 11:19.txt",
+                       "wikipedia articles/russia/Russia_2022 04 22 23:30.txt"
+                   ))], 
+               "ukraine": [(
+                   (
+                       "wikipedia articles/ukraine/Ukraine_2022 01 19 11:39.txt",
+                       "wikipedia articles/ukraine/Ukraine_2022 02 20 21:54.txt"),
+                   (
+                       "wikipedia articles/ukraine/Ukraine_2022 03 23 01:02.txt",
+                       "wikipedia articles/ukraine/Ukraine_2022 04 24 06:21.txt"
+                   ))], 
+               "zionism": [(
+                   (
+                       "wikipedia articles/zionism/Zionism_2023 08 26 12:16.txt",
+                       "wikipedia articles/zionism/Zionism_2023 09 26 03:14.txt"),
+                   (
+                       "wikipedia articles/zionism/Zionism_2023 11 11 18:06.txt",
+                       "wikipedia articles/zionism/Zionism_2023 12 11 20:30.txt")),
+                   ((
+                      "wikipedia articles/zionism/Zionism_2024 08 14 01:22.txt",
+                      "wikipedia articles/zionism/Zionism_2024 09 14 12:17.txt"
+                   ),
+                   (
+                      "wikipedia articles/zionism/Zionism_2024 10 17 07:30.txt",
+                      "wikipedia articles/zionism/Zionism_2024 11 17 23:58.txt" 
+                   ))]}
 
 
-
+    #TODO: finish this
 print(f"Model: {validate_model(model, preds)}")
 print(f"Vader: {test_vader()}")
 print(f"CI: {ci()}")
